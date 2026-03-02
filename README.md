@@ -1,16 +1,47 @@
-# React + Vite
+Feature Toggle Demo (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a Feature Toggle demo application built using React with Vite. The purpose of this assignment is to demonstrate conditional rendering based on props without using state management or user interaction.
 
-Currently, two official plugins are available:
+The core of the application is a reusable FeatureToggle component. This component accepts two props:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+isEnabled (boolean)
 
-## React Compiler
+featureName (string)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+When isEnabled is true, the component displays the feature name. When isEnabled is false, it renders a message indicating that the feature is disabled. This demonstrates how React components can conditionally render content based on external conditions passed through props.
 
-## Expanding the ESLint configuration
+In App.jsx, the FeatureToggle component is rendered multiple times with different prop values to simulate various application features being enabled or disabled. This highlights component reusability and reinforces React best practices.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The project also includes automated tests that validate the component’s behavior under normal conditions and edge cases, ensuring the correct output is rendered for different prop values.
+
+How to Run the Project
+
+Make sure Node.js is installed.
+
+Open a terminal and navigate to the project directory:
+
+cd feature-toggle-demo
+
+Install dependencies:
+
+npm install
+
+Start the development server:
+
+npm run dev
+
+Open the browser and visit the URL shown in the terminal (usually http://localhost:5173).
+
+How to Run Tests
+npm test
+Technologies Used
+
+React
+
+Vite
+
+JavaScript (ES6)
+
+CSS
+
+Vitest & React Testing Library
